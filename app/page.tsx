@@ -2,6 +2,23 @@
 import { useEffect, useState, useRef, useCallback } from "react";
 import Image from "next/image";
 
+function AutoVideo({ src, style, className }: { src: string; style?: React.CSSProperties; className?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.setAttribute("playsinline", "");
+    v.setAttribute("webkit-playsinline", "");
+    v.muted = true;
+    v.play().catch(() => { });
+  }, []);
+  return (
+    <video ref={ref} autoPlay muted loop playsInline preload="metadata" style={style} className={className}>
+      <source src={src} type="video/mp4" />
+    </video>
+  );
+}
+
 const PHONE = "0388916380";
 const PD = "0388 916 380";
 const ZALO = `https://zalo.me/${PHONE}`;
@@ -219,9 +236,7 @@ export default function Home() {
             {/* Car with drive-in effect */}
             <div style={{ position: "relative", animation: "carDrive 1.2s cubic-bezier(0.34,1.56,0.64,1) 0.3s both" }}>
               <div style={{ borderRadius: 24, overflow: "hidden", boxShadow: `0 20px 80px rgba(0,0,0,0.5), 0 0 60px ${CS(0.15)}`, transition: "all 0.5s", cursor: "pointer" }} onMouseOver={e => { e.currentTarget.style.transform = "scale(1.03) rotate(-1deg)"; e.currentTarget.style.boxShadow = `0 30px 100px rgba(0,0,0,0.6), 0 0 80px ${CS(0.25)}`; }} onMouseOut={e => { e.currentTarget.style.transform = "scale(1) rotate(0)"; e.currentTarget.style.boxShadow = `0 20px 80px rgba(0,0,0,0.5), 0 0 60px ${CS(0.15)}`; }}>
-                <video autoPlay muted loop playsInline style={{ width: "100%", height: "auto", display: "block" }}>
-                  <source src="/xe 2.mp4" type="video/mp4" />
-                </video>
+                <AutoVideo src="/xe 2.mp4" style={{ width: "100%", height: "auto", display: "block" }} />
               </div>
               <div style={{ position: "absolute", bottom: -32, left: "10%", right: "10%", height: 80, background: `radial-gradient(ellipse, ${CS(0.35)} 0%, transparent 70%)`, filter: "blur(30px)", animation: "breathe 4s infinite" }} />
               {/* Floating badge */}
@@ -272,9 +287,7 @@ export default function Home() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "3fr 2fr", gap: 32, alignItems: "stretch" }} className="route-grid">
             <div style={{ borderRadius: 24, overflow: "hidden", position: "relative" }} data-reveal="left">
-              <video autoPlay muted loop playsInline style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", minHeight: 360 }}>
-                <source src="/Xe 1.mp4" type="video/mp4" />
-              </video>
+              <AutoVideo src="/Xe 1.mp4" style={{ width: "100%", height: "100%", objectFit: "cover" as const, display: "block", minHeight: 360 }} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.7), transparent, rgba(0,0,0,0.2))" }} />
               <div style={{ position: "absolute", bottom: 24, left: 24 }}><div style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "10px 20px", borderRadius: 14, background: "rgba(255,255,255,0.1)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.08)" }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: "#22c55e", boxShadow: "0 0 8px rgba(34,197,94,0.8)", animation: "breathe 2s infinite" }} /><span style={{ fontSize: 13, fontWeight: 600 }}>45–60 phút · Chạy hàng ngày</span></div></div>
             </div>
